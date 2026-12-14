@@ -1,0 +1,7 @@
+[
+  {
+    "check": "focus-visible",
+    "target": "input#q",
+    "reason": "Combined search field: the input sits borderless inside form.hero-search, whose :focus-within turns the whole bar's border coral and adds a 4px coral ring the moment the input takes focus. The cue is on the bar, not the input box."
+  }
+]

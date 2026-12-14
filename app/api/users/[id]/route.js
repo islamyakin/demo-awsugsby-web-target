@@ -1,8 +1,8 @@
-import { db } from '@/lib/db';
+import { pool, toId } from '@/lib/db';
 
-// A01 IDOR: no auth check, returns the full row including password and api_key.
+// A01:2025 Broken Access Control — IDOR: no auth check, returns any full user row including password and api_key.
 export async function GET(req, { params }) {
   const { id } = await params;
-  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+  const user = toId(id) && (await pool.query('SELECT * FROM users WHERE id = $1', [toId(id)])).rows[0];
   return user ? Response.json(user) : Response.json({ error: 'not found' }, { status: 404 });
 }

@@ -1,4 +1,8 @@
 @source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx}";
+/* Kumo/shadcn utilities that drop the focus outline: left out so the kit's :focus-visible ring shows instead */
+@source not inline("{focus,focus-visible,has-focus-visible}:outline-{hidden,none}");
+/* the kit's grid classes start-N would also match Tailwind's inset-inline-start utility (start-7 = left 28px) */
+@source not inline("start-{1..12}");
 @import "@cloudflare/kumo/styles";
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -7,8 +11,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -27,9 +32,9 @@
     --color-border: var(--border);
     --color-destructive: var(--destructive);
     --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
+    --color-accent: var(--shadcn-accent);
     --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
+    --color-muted: var(--shadcn-muted);
     --color-secondary-foreground: var(--secondary-foreground);
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
@@ -49,75 +54,6 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -129,3 +65,140 @@
     @apply font-sans;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   tasteskill palette: client brand "sunset coral" via start.mjs brand (replaces the
+   dealt blue-black-cornflower at the client's request). The block below is the
+   printed :root, verbatim. layout.js repeats it in an inline <style> after the kit
+   stylesheets so it also wins over system.css's own :root defaults.
+   --------------------------------------------------------------------------- */
+:root {
+  --p-bg: #fff8f1; --p-surface: #ffffff; --p-ink: #2b1d16; --p-muted: #7a6458;
+  --p-accent: #ff5a36; --p-accent-ink: #111111; --p-action: #ff5a36; --p-action-ink: #111111;
+  --p-inv-bg: #2b1d16; --p-inv-surface: #382a22; --p-inv-ink: #fff8f1; --p-inv-muted: #a89d95;
+  --p-inv-accent: #ff5a36; --p-inv-accent-ink: #111111; --p-inv-action: #ff5a36; --p-inv-action-ink: #111111;
+  --font-display: "Epilogue", system-ui, sans-serif; --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400; --display-tracking: -0.035em; --display-tracking-xl: -0.045em; --ly-scale: 0.97;
+}
+
+/* Brand extras (not part of the printed block):
+   --brand-link   coral darkened for text links/prices on cream (5.5:1; raw coral is 3:1 there)
+   --brand-tag    pink, ONLY for category badges (.cat-badge), never buttons/grounds/gradients
+   --shadcn-muted/--shadcn-accent  shadcn's muted/accent BACKGROUNDS: the kit owns --muted (text colour)
+                  and --accent (coral), so @theme maps bg-muted/bg-accent here instead (no taupe/coral fills)
+   --ground-*     the kit's "lit ground" (footer-statement, hero art frame) tuned to a peach of the
+                  brand instead of the kit's sand, so the warm system stays one family */
+:root {
+  color-scheme: light;
+  --brand-link: #b93a1c;
+  --brand-tag: #ff3d7f;
+  --shadcn-muted: #fdeee3; --shadcn-accent: #fdeee3;
+}
+/* :root:root outranks system.css's :root and html[data-ground] so the lit ground stays brand peach */
+:root:root {
+  --ground-bg: #ffe6d8; --ground-surface: #fff1e8; --ground-ink: #2b1d16; --ground-muted: #6b5549; --ground-accent: #ff5a36;
+
+  /* shadcn: cream ground, white cards, coral primary with dark ink */
+  --background: #fff8f1;
+  --foreground: #2b1d16;
+  --card: #ffffff;
+  --card-foreground: #2b1d16;
+  --popover: #ffffff;
+  --popover-foreground: #2b1d16;
+  --primary: #ff5a36;
+  --primary-foreground: #111111;
+  --secondary: #fdeee3;
+  --secondary-foreground: #2b1d16;
+  --muted-foreground: #7a6458;
+  --accent-foreground: #2b1d16;
+  --destructive: #c62f1d;
+  --border: rgb(43 29 22 / 0.12);
+  --input: rgb(43 29 22 / 0.2);
+  --ring: #ff5a36;
+  --radius: 1rem;
+  --chart-1: #ff5a36; --chart-2: #b93a1c; --chart-3: #7a6458; --chart-4: #2b1d16; --chart-5: #ffb59f;
+  --sidebar: #fff8f1; --sidebar-foreground: #2b1d16; --sidebar-primary: #ff5a36; --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #fdeee3; --sidebar-accent-foreground: #2b1d16; --sidebar-border: rgb(43 29 22 / 0.12); --sidebar-ring: #ff5a36;
+
+  /* Kumo: the same cream/white system, coral brand */
+  --color-kumo-canvas: #fff8f1;
+  --color-kumo-elevated: #ffffff;
+  --color-kumo-base: #ffffff;
+  --color-kumo-recessed: #fbf0e6;
+  --color-kumo-tint: #fdeee3;
+  --color-kumo-control: #ffffff;
+  --color-kumo-fill: #fdeee3;
+  --color-kumo-fill-hover: #fbe2d3;
+  --color-kumo-interact: #fbe2d3;
+  --color-kumo-line: rgb(43 29 22 / 0.14);
+  --color-kumo-hairline: rgb(43 29 22 / 0.1);
+  --color-kumo-brand: #ff5a36;
+  --color-kumo-brand-hover: #ff7350;
+  --color-kumo-focus: #ff5a36;
+  --text-color-kumo-default: #2b1d16;
+  --text-color-kumo-strong: #2b1d16;
+  --text-color-kumo-subtle: #7a6458;
+  --text-color-kumo-inactive: #9a877c;
+  --text-color-kumo-placeholder: #9a877c;
+  --text-color-kumo-brand: #b93a1c;
+  --text-color-kumo-link: #b93a1c;
+}
+
+/* focus ring: the kit draws it in --action (coral, 2.95:1 on cream); the darker brand coral reads 5.5:1 */
+:root :focus-visible { outline-color: var(--brand-link); }
+
+/* category badge: the one place pink appears (Kumo Badge className="cat-badge") */
+.cat-badge { background: var(--brand-tag) !important; color: #111111 !important; border: 0; }
+
+/* nav: role label and the Keluar button (a native submit of the hidden logout form) */
+.nav__role { font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
+button.nav__link { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
+
+/* footer close-word: our 11-letter name fits a phone at 13vw (the kit's 19vw is sized for shorter names);
+   min-width:0 keeps the close inside the .wrap instead of growing to the word's width */
+footer.closing .closing__cta { min-width: 0; }
+@media (max-width: 639px) { footer.closing .close__word { font-size: 13vw; } }
+
+/* Tailwind/Kumo use "group" as a hover marker (th, buttons); the kit's .group is a screen group (flex column)
+   meant only for a section's .wrap > .group. Anywhere else the element keeps its own (layered) display. */
+.group:not(.wrap > .group) { display: revert-layer; flex-direction: revert-layer; min-height: revert-layer; }
+
+/* Kumo's primary button forces !text-white (3:1 on coral). The brand's coral takes #111 ink. Important in an
+   earlier layer beats Tailwind's important utility, so this sits in base. */
+@layer base {
+  [class*="kumo-button-emphasis-bg"] { color: #111111 !important; }
+}
+
+/* login-required / 403 views: on the nav's .wrap lines, one readable column for all of them */
+.state-view > * { max-width: 640px; }
+
+/* shadcn Alert: icon inline with the title, body under the title, a card's own padding. Its Tailwind "grid"
+   class is also the kit's 12-column .grid, so div[...] outranks that */
+div[data-slot="alert"] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: start; padding: 18px 20px; }
+[data-slot="alert"] > svg { grid-column: 1; grid-row: 1 / span 2; width: 20px; height: 20px; margin-top: 1px; transform: none; }
+[data-slot="alert"] > [data-slot="alert-title"], [data-slot="alert"] > [data-slot="alert-description"] { grid-column: 2; }
+[data-slot="alert"] > [data-slot="alert-title"] { font-size: var(--t-body); line-height: 1.4; }
+[data-slot="alert"] > [data-slot="alert-description"] { line-height: 1.5; text-wrap: pretty; }
+
+/* footer close-word: room for the descender of the g (the kit clips the box at line-height .86) */
+footer.closing .close__word { padding-bottom: .14em; }
+
+/* Kumo primary Button worn as the site's .btn--primary (one button look): the flat action fill, no gradient
+   layer or ring, and the drawn arrow (inside Kumo's label span, so its hover is restated here) */
+[data-kumo-component="Button"].btn { box-shadow: none; }
+[data-kumo-component="Button"].btn > span[aria-hidden="true"] { display: none; }
+[data-kumo-component="Button"].btn::after { content: none; display: none; }
+[data-kumo-component="Button"].btn > span { gap: var(--s-2); }
+@media (hover: hover) and (pointer: fine) {
+  [data-kumo-component="Button"].btn:hover .m-arrow__stem { opacity: 1; transform: none; }
+  [data-kumo-component="Button"].btn:hover .m-arrow__head { transform: translateX(3px); }
+}
+
+/* a phone: .link keeps its 44px target as padding, so the kit's line (drawn at the bottom of the content box)
+   sits under the words instead of at the bottom of the 44px box */
+@media (max-width: 639px) { .link { padding-block: 12px; background-origin: content-box; } }
+
+/* shadcn CardHeader: its Tailwind "grid" class is also the kit's .grid, whose card-sized row gap split a card's
+   title from its description; back to shadcn's own 4px (the home cards set their own) */
+div[data-slot="card-header"]:not(.ev-card__head) { row-gap: 4px; }

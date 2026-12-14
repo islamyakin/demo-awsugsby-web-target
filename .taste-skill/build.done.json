@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://localhost:3000/",
+ "root": null,
+ "kind": "software",
+ "category": "tiket event",
+ "primary": "Cari tiket",
+ "rounds": 3,
+ "start": "2026-12-14T14:48:36.563Z",
+ "by": "gate.mjs --start"
+}

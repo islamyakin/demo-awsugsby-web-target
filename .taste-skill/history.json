@@ -1,0 +1,22 @@
+{
+  "palettes": [
+    "blue-black-cornflower",
+    "blue-black-cornflower"
+  ],
+  "types": [
+    "epilogue",
+    "epilogue"
+  ],
+  "dealt": [
+    "epilogue",
+    "host",
+    "urbanist"
+  ],
+  "moments": [
+    {
+      "id": "liquid-type",
+      "at": "2026-12-14T10:21:35.821Z",
+      "seed": "96578a1e"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+ "hero": [
+  "/photos/hero-1.jpg",
+  "/photos/hero-2.jpg",
+  "/photos/hero-3.jpg",
+  "/photos/hero-4.jpg",
+  "/photos/hero-5.jpg",
+  "/photos/hero-6.jpg"
+ ],
+ "categories": {
+  "Konser": [
+   "/photos/konser-1.jpg",
+   "/photos/konser-2.jpg",
+   "/photos/konser-3.jpg",
+   "/photos/konser-4.jpg"
+  ],
+  "Festival": [
+   "/photos/festival-1.jpg",
+   "/photos/festival-2.jpg",
+   "/photos/festival-3.jpg",
+   "/photos/festival-4.jpg"
+  ],
+  "Seminar": [
+   "/photos/seminar-1.jpg",
+   "/photos/seminar-2.jpg",
+   "/photos/seminar-3.jpg",
+   "/photos/seminar-4.jpg"
+  ],
+  "Workshop": [
+   "/photos/workshop-1.jpg",
+   "/photos/workshop-2.jpg",
+   "/photos/workshop-3.jpg",
+   "/photos/workshop-4.jpg"
+  ],
+  "Olahraga": [
+   "/photos/olahraga-1.jpg",
+   "/photos/olahraga-2.jpg",
+   "/photos/olahraga-3.jpg",
+   "/photos/olahraga-4.jpg"
+  ]
+ },
+ "events": {
+  "1": "/photos/event-1.jpg"
+ },
+ "credits": "Foto oleh Moniruj, Geoff Peters from Vancouver, BC, Canada, Time Lock Photo, Gary Stevens, Asaf antman, Hannah Rodrigo hannahrodrigo, Snehrashmi, Rituraj Suryawanshi, Unknown author, US Army - Rob McIlvaine, FMWRC, dan lainnya via Wikimedia Commons (lisensi CC / Domain Publik).",
+ "stand_ins": [
+  {
+   "file": "/photos/event-1.jpg",
+   "by": "Moniruj",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:WTS_HACKATHON_2024.jpg",
+   "alt": "WTS HACKATHON 2024",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/festival-1.jpg",
+   "by": "Geoff Peters from Vancouver, BC, Canada",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Food_Trucks_%2B_Street_food_festival_in_Vancouver_BC_Canada_(8110690700).jpg",
+   "alt": "Food Trucks + Street food festival in Vancouver BC Canada (8110690700)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/festival-2.jpg",
+   "by": "Geoff Peters from Vancouver, BC, Canada",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MOGU_@_Food_Trucks_%2B_Street_food_festival_in_Vancouver_BC_Canada_(8110689048).jpg",
+   "alt": "MOGU @ Food Trucks + Street food festival in Vancouver BC Canada (8110689048)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/festival-3.jpg",
+   "by": "Time Lock Photo",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Street_food_at_a_festival_in_Budapest,_Hungary.jpg",
+   "alt": "Street food at a festival in Budapest, Hungary",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/festival-4.jpg",
+   "by": "Gary Stevens",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Sainted_Arepa_Lady_and_Helpers_at_San_Francisco_Street_Food_Festival_(6063965386).jpg",
+   "alt": "The Sainted Arepa Lady and Helpers at San Francisco Street Food Festival (6063965386)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/hero-1.jpg",
+   "by": "Asaf antman",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Crowd_at_Noam_Rotem_concert.jpg",
+   "alt": "Crowd at Noam Rotem concert",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/hero-2.jpg",
+   "by": "Hannah Rodrigo hannahrodrigo",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Concert_crowd_(Unsplash).jpg",
+   "alt": "Concert crowd (Unsplash)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/hero-3.jpg",
+   "by": "Unknown author",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Concert_Crowd_-_Odense.jpg",
+   "alt": "Concert Crowd - Odense",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/hero-4.jpg",
+   "by": "US Army - Rob McIlvaine, FMWRC",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:CrowdAtFortKnoxConcert.jpg",
+   "alt": "CrowdAtFortKnoxConcert",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/hero-6.jpg",
+   "by": "Steven Lek",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Crowd_surfing_concert_Hatebreed_2009.JPG",
+   "alt": "Crowd surfing concert Hatebreed 2009",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/konser-1.jpg",
+   "by": "Brisbane City Council",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Go_Between_Bridge_Concert_Crowd_(5160324936).jpg",
+   "alt": "Go Between Bridge Concert Crowd (5160324936)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/konser-2.jpg",
+   "by": "Alessio Damato",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rome_concert_1-5-2007_crowd_2.jpg",
+   "alt": "Rome concert 1-5-2007 crowd 2",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/konser-3.jpg",
+   "by": "Leonhard Lenz",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Crowd_at_Tokio_Hotel_concert_at_Christopher_Street_Day_Berlin_2023-07-22_49.jpg",
+   "alt": "Crowd at Tokio Hotel concert at Christopher Street Day Berlin 2023-07-22 49",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/konser-4.jpg",
+   "by": "Kxena S (Oksana Skoromnaya)",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Evgeny_Egorov_Epidemia_band_Acoustic_concert.jpg",
+   "alt": "Evgeny Egorov Epidemia band Acoustic concert",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/olahraga-1.jpg",
+   "by": "Nrbelex",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_New_York_City_Marathon_Elite_Men_Leaders.jpg",
+   "alt": "2024 New York City Marathon Elite Men Leaders",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/olahraga-2.jpg",
+   "by": "RasyaAbhirama13",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:South_Korea_U-17_vs._USA_U-17_match_at_the_2023_FIFA_U-17_World_Cup.jpg",
+   "alt": "South Korea U-17 vs. USA U-17 match at the 2023 FIFA U-17 World Cup",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/olahraga-3.jpg",
+   "by": "Isaacvp",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Orizaba_Running_race_55.jpg",
+   "alt": "2018 Orizaba Running race 55",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/olahraga-4.jpg",
+   "by": "RasyaAbhirama13",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jakarta_International_Stadium_interior.jpg",
+   "alt": "Jakarta International Stadium interior",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/seminar-1.jpg",
+   "by": "Snehrashmi",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gujarati_Wikimedians_during_AI,_Open_Knowledge_Platforms_and_Tech_session_at_WikiConference_India_2026.jpg",
+   "alt": "Peserta seminar duduk di barisan kursi, dua di antaranya melihat ponsel",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/seminar-2.jpg",
+   "by": "Rituraj Suryawanshi",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:SATI_Vidisha_conducted_a_seminar_on_wiki_media_and_wikipedia.jpg",
+   "alt": "Aula seminar penuh peserta yang duduk menghadap panggung",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/seminar-3.jpg",
+   "by": "U.S. Army 18TMC by Sgt. 1st Class Timothy Hughes",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Exercise_Trident_Resolve_2026-_Health_Awareness_Seminar_(9962065).jpg",
+   "alt": "Exercise Trident Resolve 2026- Health Awareness Seminar (9962065)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/seminar-4.jpg",
+   "by": "U.S. Space Force photo by Senior Airman Kadielle Shaw",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:SSC_Visits_VSFB_to_Host_Workforce_Development_Seminar_(8588016).jpg",
+   "alt": "SSC Visits VSFB to Host Workforce Development Seminar (8588016)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/workshop-1.jpg",
+   "by": "Ubud Writers Festival",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooking_Class_at_Mozaic_(8056050774).jpg",
+   "alt": "Cooking Class at Mozaic (8056050774)",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/workshop-2.jpg",
+   "by": "Sumitsurai",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Participants_-_Wikivoyage_Workshop_01.jpg",
+   "alt": "Participants - Wikivoyage Workshop 01",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/workshop-3.jpg",
+   "by": "褒忠國中 雲端網",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooking_spaghetti_at_a_culinary_class_in_Baozhong_Junior_High_School_20130426.jpg",
+   "alt": "Cooking spaghetti at a culinary class in Baozhong Junior High School 20130426",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/workshop-4.jpg",
+   "by": "Amuzujoe Xhibitgh",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_Lunch_Table_Workshop_in_Accra_13.jpg",
+   "alt": "Black Lunch Table Workshop in Accra 13",
+   "source": "commons"
+  },
+  {
+   "file": "/photos/hero-5.jpg",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Live_band_performance_captivates_crowd_at_local_music_festival_in_the_evening.jpg",
+   "alt": "Live band performance captivates crowd at local music festival in the evening",
+   "source": "commons"
+  }
+ ]
+}

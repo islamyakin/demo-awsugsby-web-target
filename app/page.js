@@ -94,7 +94,7 @@ export default async function Home({ searchParams }) {
         <div className="wrap"><div className="hero-text grid hero__grid">
           <div className="hero__text span-6">
             <h1 id="hero-h">Tiket konser, festival, dan workshop di 10 kota</h1>
-            <p className="hero__lead">20.000 event dari Medan sampai Makassar, di venue seperti Balai Pemuda, Sabuga, dan Lawang Sewu. Ketik judulnya, pilih kelas tiket, lalu bayar di sini.</p>
+            <p className="hero__lead">Event dari Medan sampai Makassar, di venue seperti Balai Pemuda, Sabuga, dan Lawang Sewu. Ketik judulnya, pilih kelas tiket, lalu bayar di sini.</p>
             <form className="hero-search" action="/" method="GET" role="search">
               <label className="hero-search__q">
                 <MagnifyingGlassIcon className="hero-search__icon" aria-hidden="true" />

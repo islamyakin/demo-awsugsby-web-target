@@ -19,11 +19,11 @@ const BOOT = `document.documentElement.classList.add('m-enter');setTimeout(funct
 export const metadata = {
   title: 'KarcisUrang: tiket konser, festival, dan workshop di 10 kota',
   description:
-    'Cari dan pesan tiket dari 20.000 event di 10 kota: konser, festival, seminar, workshop, dan olahraga. Bayar dan cek pesanan di Tiket Saya.',
+    'Cari dan pesan tiket event di 10 kota: konser, festival, seminar, workshop, dan olahraga. Bayar dan cek pesanan di Tiket Saya.',
   icons: { icon: '/favicon.svg' },
   openGraph: {
     title: 'KarcisUrang: tiket konser, festival, dan workshop di 10 kota',
-    description: 'Cari dan pesan tiket dari 20.000 event di 10 kota di Indonesia.',
+    description: 'Cari dan pesan tiket event di 10 kota di Indonesia.',
     type: 'website',
   },
   other: { 'page-type': 'software', 'site-kind': 'software' },

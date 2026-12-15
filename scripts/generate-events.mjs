@@ -1,4 +1,4 @@
-export const TOTAL_EVENTS = 20000;
+export const TOTAL_EVENTS = 60;
 
 const pick = (r, a) => a[Math.floor(r() * a.length)];
 function mulberry32(a) {

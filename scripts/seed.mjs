@@ -66,6 +66,7 @@ try {
   await insert('ticket_tiers', ['id', 'event_id', 'name', 'price', 'quota'], ['int', 'int', 'text', 'int', 'int'], allTiers);
   await insert('orders', ['id', 'user_id', 'event_id', 'tier', 'qty', 'unit_price', 'promo', 'discount', 'total', 'status', 'created_at'], ['int', 'int', 'int', 'text', 'int', 'int', 'text', 'int', 'int', 'text', 'text'], orders);
   await client.query("INSERT INTO promos VALUES ('URANGHEMAT', 10), ('AKHIRTAHUN', 25)");
+  await client.query("INSERT INTO vault VALUES ('flag', $1)", [process.env.TARGET_FLAG || 'KUD{local}']);
   // Explicit ids above bypass the SERIAL sequences: move them past the seeded rows.
   for (const t of ['users', 'ticket_tiers', 'orders']) await client.query(`SELECT setval(pg_get_serial_sequence('${t}', 'id'), (SELECT MAX(id) FROM ${t}))`);
   await client.query('COMMIT');

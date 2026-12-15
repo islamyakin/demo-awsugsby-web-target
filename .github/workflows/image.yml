@@ -1,0 +1,50 @@
+# Builds the target image on every push to main and publishes it to ghcr.io/<owner>/<repo>.
+# In a fork this is your own build: deploy it to your lab target from the lab panel.
+# Lab hosts are arm64 (Graviton), so the image is built natively on GitHub's arm64 runner.
+name: image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image name
+        id: name
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64
+          push: true
+          tags: |
+            ${{ steps.name.outputs.image }}:latest
+            ${{ steps.name.outputs.image }}:sha-${{ github.sha }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Next step
+        run: |
+          echo "### Image ready" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`${{ steps.name.outputs.image }}:latest\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deploy it from the lab panel: repo \`${GITHUB_REPOSITORY}\`, tag \`latest\` (or \`sha-${{ github.sha }}\`)." >> "$GITHUB_STEP_SUMMARY"

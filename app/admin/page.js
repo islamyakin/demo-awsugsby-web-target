@@ -14,7 +14,7 @@ const STATUS = { PENDING: 'Menunggu pembayaran', PAID: 'Lunas', CANCELLED: 'Diba
 
 export default async function Admin({ searchParams }) {
   const c = await cookies();
-  // A01:2025 Broken Access Control — trusts the client "role" cookie. Set role=admin in the browser and you're in.
+
   if (c.get('role')?.value !== 'admin') {
     return (
       <main id="top">
@@ -46,11 +46,11 @@ export default async function Admin({ searchParams }) {
   const error = typeof sp?.error === 'string' ? sp.error : '';
   const { rows: users } = await pool.query('SELECT * FROM users ORDER BY id');
   const { n: eventCount } = (await pool.query('SELECT COUNT(*) AS n FROM events')).rows[0];
-  // Recent orders across every account — no per-user scoping (this is the admin view).
+
   const { rows: orders } = await pool.query(
     'SELECT o.*, e.title FROM orders o LEFT JOIN events e ON e.id = o.event_id ORDER BY o.id DESC LIMIT 20'
   );
-  // A09:2025 Security Logging and Alerting Failures — the log shows plaintext passwords from successful logins; failed logins never appear, so there is nothing to alert on.
+
   const { rows: audit } = await pool.query(
     'SELECT id, at::text AS at, event, detail FROM audit_log ORDER BY id DESC LIMIT 50'
   );
@@ -105,7 +105,7 @@ export default async function Admin({ searchParams }) {
             <Text variant="secondary" as="p">Semua akun terdaftar dengan role-nya. Ubah role lewat kolom terakhir.</Text>
           </div>
           <div className="admin-table fill" role="region" aria-labelledby="users-h" tabIndex={0}>
-            {/* Pass a plain-object copy of every row to the client table component. */}
+
             <UsersTable users={users.map((u) => ({ ...u }))} roles={{ ...ROLES }} />
           </div>
         </div>

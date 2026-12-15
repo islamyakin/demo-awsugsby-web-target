@@ -27,9 +27,8 @@ const KOTA = [
   ['Malang', 'Stadion Gajayana, Lapangan Rampal'],
   ['Solo', 'Benteng Vastenburg, Taman Balekambang'],
 ];
-const thumb = (src) => src.replace('/photos/', '/photos/thumb/'); // 480px copies (sips -Z 480) for cards and tickets
-// Photos cycle per category in display order, so cards of one category next to each other never share a picture.
-// photos[0] belongs to the category card above, so the event cards cycle through the other three.
+const thumb = (src) => src.replace('/photos/', '/photos/thumb/');
+
 const photosFor = (list) => {
   const seen = new Map();
   return list.map((r) => {
@@ -44,20 +43,19 @@ export default async function Home({ searchParams }) {
   const current = Math.max(1, parseInt(page, 10) || 1);
   let rows = [], error = null;
   try {
-    // A05:2025 Injection — SQL injection: q is interpolated into the query.
+
     const sql = `SELECT id, title, category, city, venue, date, price FROM events WHERE title LIKE '%${q}%'`;
     const tail = ` ORDER BY date, id LIMIT ${PER_PAGE} OFFSET ${(current - 1) * PER_PAGE}`;
-    // No params without a category: pg uses the simple query protocol, so stacked statements (; ...) run too.
+
     rows = lastRows(category ? await pool.query(sql + ' AND category = $1' + tail, [category]) : await pool.query(sql + tail));
   } catch (e) {
-    error = e.message; // A10:2025 Mishandling of Exceptional Conditions — raw Postgres error text shown to the user
+    error = e.message;
   }
-  // Bound parameters on purpose: the count must not break the search query above.
+
   const total = (await pool.query("SELECT COUNT(*) AS n FROM events WHERE title LIKE $1 AND ($2 = '' OR category = $2)", [`%${q}%`, category])).rows[0].n;
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const pageHref = (n) => '/?' + new URLSearchParams({ ...(q && { q }), ...(category && { category }), page: String(n) }) + '#event';
 
-  // Hero collage: a few real events straight from the DB (title, city, date, price), no caption.
   const collage = (await pool.query('SELECT id, title, category, city, venue, date, price FROM events ORDER BY date, id LIMIT 3')).rows;
   const collagePics = photosFor(collage);
 
@@ -92,7 +90,6 @@ export default async function Home({ searchParams }) {
     <main id="top">
       <style>{HERO_CSS}</style>
 
-      {/* ---- 1. Hero (collage, 1 screen): the search is the main action ---- */}
       <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
         <div className="wrap"><div className="hero-text grid hero__grid">
           <div className="hero__text span-6">
@@ -131,7 +128,6 @@ export default async function Home({ searchParams }) {
         </div></div>
       </section>
 
-      {/* ---- 2. Kategori (1 screen, moment: liquid-type on the h2) ---- */}
       <section className="section" id="kategori" data-moment="liquid-type" style={{ '--h': 1 }} aria-labelledby="kat-h">
         <div className="wrap">
           <div className="section-head">
@@ -152,7 +148,6 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* ---- 3. Jadwal event (catalogue, 2 screens as two groups: 12 cards each) ---- */}
       <section className="section g2" id="event" aria-labelledby="jadwal-h">
         <div className="wrap">
           <div className="group">
@@ -167,7 +162,7 @@ export default async function Home({ searchParams }) {
                   <a key={c} href={`/?category=${c}#event`} className="chip" aria-current={category === c ? 'page' : undefined}>{c}</a>
                 ))}
               </nav>
-              {/* the same filter on a phone, where six tabs do not fit one line: a plain GET form */}
+
               <form action="/#event" method="GET" className="chips-form">
                 {q && <input type="hidden" name="q" value={q} />}
                 <label className="sr-only" htmlFor="cat-m">Kategori</label>
@@ -179,7 +174,6 @@ export default async function Home({ searchParams }) {
               </form>
             </div>
 
-            {/* A05:2025 Injection — reflected XSS: q echoed via dangerouslySetInnerHTML */}
             {q && <p className="search-echo" dangerouslySetInnerHTML={{ __html: `Hasil pencarian untuk: <b>${q}</b>` }} />}
             {q && !error && <p className="t-small muted search-count">{Number(total).toLocaleString('id-ID')} event ditemukan</p>}
 
@@ -214,7 +208,6 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* ---- 4. Cara beli (1 screen): four steps beside one photograph ---- */}
       <section className="section" id="cara-beli" style={{ '--h': 1 }} aria-labelledby="cara-h">
         <div className="wrap">
           <div className="section-head">
@@ -245,7 +238,6 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      {/* ---- 5. Event di 10 kota (1 screen): the cities with their venues beside one photograph ---- */}
       <section className="section" id="kota" style={{ '--h': 1, '--hm': 2 }} aria-labelledby="kota-h">
         <div className="wrap">
           <div className="section-head">

@@ -16,7 +16,6 @@ export default async function OrderDetail({ params }) {
   const { id } = await params;
   const oid = toId(id);
 
-  // A01:2025 Broken Access Control — IDOR: any order is shown by id, no check that it belongs to the user_id cookie.
   const order = oid === null ? null : (await pool.query(
     'SELECT o.*, e.title, e.date, e.city, e.venue FROM orders o LEFT JOIN events e ON e.id = o.event_id WHERE o.id = $1',
     [oid],
@@ -92,11 +91,11 @@ export default async function OrderDetail({ params }) {
             </CardHeader>
             {isPending && (
               <div className="pay-card__body">
-                {/* Native form, works without JS: simulates the payment gateway redirect back to KarcisUrang. */}
+
                 <form method="POST" action="/api/payments/callback">
                   <input type="hidden" name="order_id" value={String(order.id)} />
                   <input type="hidden" name="status" value="PAID" />
-                  {/* A08:2025 Software or Data Integrity Failures — the "signature" is any opaque string; the callback never verifies it before marking the order PAID. */}
+
                   <input type="hidden" name="signature" value={`sig_${String(order.id)}`} />
                   <Button type="submit" variant="primary" className="btn btn--primary">Bayar sekarang<svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path className="m-arrow__stem" d="M1 6h8" /><path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></Button>
                 </form>

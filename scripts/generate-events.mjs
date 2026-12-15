@@ -1,4 +1,3 @@
-// Deterministic generator: same 20k events on every seed, so demo URLs (/events/1234) stay stable.
 export const TOTAL_EVENTS = 20000;
 
 const pick = (r, a) => a[Math.floor(r() * a.length)];
@@ -42,7 +41,6 @@ const CATS = {
 const CAT_NAMES = Object.keys(CATS);
 const TIERS = [['Presale', 1], ['Reguler', 1.25], ['VIP', 2.5]];
 
-// Returns rows for events firstId..TOTAL_EVENTS and their tiers, in the exact PRNG order of the original seeder.
 export function generateEvents(firstId) {
   const r = mulberry32(20261220);
   const events = [], tiers = [];

@@ -16,7 +16,6 @@ const ARROW = (
   </svg>
 );
 
-// One-screen shell shared by the deny / not-found states.
 const Notice = ({ h, sub, icon, title, body, href, cta }) => (
   <main id="top">
     <style>{EDIT_CSS}</style>
@@ -33,7 +32,6 @@ const Notice = ({ h, sub, icon, title, body, href, cta }) => (
 export default async function EditEvent({ params }) {
   const me = await currentUser();
 
-  // Enforced server-side with the same permission the API checks (R1: the role is still the unsigned cookie).
   if (!can(me?.role, 'event:update:own')) {
     return (
       <Notice
@@ -46,8 +44,7 @@ export default async function EditEvent({ params }) {
   }
 
   const id = toId((await params).id);
-  // A01:2025 Broken Access Control — R3 (page side): any event loads here by id with no organizer_id = me.id check,
-  // and POST /api/organizer/events/[id] saves it the same way, so rina can rewrite dodi's events.
+
   const e = id && (await pool.query(
     `SELECT e.id, e.title, e.category, e.city, e.venue, e.date, e.price, e.description, u.full_name AS owner
        FROM events e LEFT JOIN users u ON u.id = e.organizer_id WHERE e.id = $1`,

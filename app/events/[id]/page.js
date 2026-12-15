@@ -14,7 +14,6 @@ const CAT_PHOTOS = {
 };
 const photoFor = (cat, id) => (id === 1 ? '/photos/event-1.jpg' : (lookup(CAT_PHOTOS, cat) ?? CAT_PHOTOS.Konser)[(Number(id) || 0) % 4]);
 
-// Long Indonesian date for the detail header ("Minggu, 20 Desember 2026"); the shared tanggal() is short.
 const tanggalPanjang = (v) => {
   const d = new Date(v);
   return typeof v !== 'string' || isNaN(d) ? String(v) : d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -22,7 +21,7 @@ const tanggalPanjang = (v) => {
 
 async function getEvent(id) {
   if (id === null) return null;
-  // Bound parameter: ids from the URL are validated by toId() then passed as $1.
+
   const ev = (await pool.query('SELECT id, title, category, city, venue, date, price, description FROM events WHERE id = $1', [id])).rows[0];
   if (!ev) return null;
   const tiers = (await pool.query('SELECT id, name, price, quota FROM ticket_tiers WHERE event_id = $1 ORDER BY price, id', [id])).rows;
@@ -57,14 +56,13 @@ export default async function EventDetail({ params }) {
   }
 
   const { ev, tiers } = data;
-  // A07:2025 Authentication Failures — identity read from the unsigned user_id cookie (only to toggle the login hint).
+
   const loggedIn = Boolean((await cookies()).get('user_id')?.value);
 
   return (
     <main id="top">
       <style>{DETAIL_CSS}</style>
 
-      {/* ---- Event header: big photo + info ---- */}
       <section className="section" data-enter aria-labelledby="ev-h">
         <div className="wrap">
           <div className="grid ev-head">
@@ -77,7 +75,7 @@ export default async function EventDetail({ params }) {
                 <li><MapPinIcon aria-hidden="true" /> <span>{String(ev.venue)}, {String(ev.city)}</span></li>
                 <li><TicketIcon aria-hidden="true" /> <span>Mulai {rupiah(ev.price)}</span></li>
               </ul>
-              {/* Tentang event sits in the header column: a two-line description does not fill a screen of its own */}
+
               <div className="ev-about">
                 <h2 id="about-h">Tentang event</h2>
                 <p className="ev-desc">{String(ev.description)}</p>
@@ -88,7 +86,6 @@ export default async function EventDetail({ params }) {
         </div>
       </section>
 
-      {/* ---- Pesan tiket: one native checkout form per tier ---- */}
       <section className="section" aria-labelledby="order-h">
         <div className="wrap">
           <div className="section-head">
@@ -113,11 +110,11 @@ export default async function EventDetail({ params }) {
                     <span className="tier__quota">Kuota {Number(t.quota).toLocaleString('id-ID')} tiket</span>
                   </CardDescription>
                 </CardHeader>
-                {/* Native HTML checkout form: works without JS, server redirects to the new order. */}
+
                 <form className="tier__form" method="POST" action="/api/orders">
                   <input type="hidden" name="event_id" value={ev.id} />
                   <input type="hidden" name="tier" value={String(t.name)} />
-                  {/* A06:2025 Insecure Design — unit price travels in a hidden input and the server trusts it (qty unchecked, quota never decremented) */}
+
                   <input type="hidden" name="price" value={t.price} />
                   <div className="tier__field">
                     <label htmlFor={`qty-${t.id}`}>Jumlah tiket</label>

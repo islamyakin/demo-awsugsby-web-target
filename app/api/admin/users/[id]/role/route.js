@@ -3,8 +3,6 @@ import { ROLES, can, currentUser } from '@/lib/rbac';
 
 const see = (path) => new Response(null, { status: 303, headers: { Location: path } });
 
-// Change a user's role (native form from /admin with field "role", or JSON). Enforced: 'user:manage' (admin only).
-// A01:2025 Broken Access Control — R1 still applies: can() trusts the unsigned role cookie, so a forged role=admin passes.
 export async function POST(req, { params }) {
   const isJson = req.headers.get('content-type')?.includes('application/json');
   const me = await currentUser();

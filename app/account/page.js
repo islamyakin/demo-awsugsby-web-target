@@ -18,7 +18,7 @@ const ARROW = (
 
 export default async function Account({ searchParams }) {
   const sp = await searchParams;
-  // /api/account redirects with ?ok=1; ?saved=1 is accepted too.
+
   const saved = sp.ok === '1' || sp.saved === '1';
   const error = sp.error ? String(sp.error) : '';
   const me = await currentUser();
@@ -95,8 +95,7 @@ export default async function Account({ searchParams }) {
               </CardHeader>
               <CardContent>
                 {can(me.role, 'account:update') ? (
-                  // A01:2025 Broken Access Control — R2: the form shows two fields, but /api/account writes any users
-                  // column posted (role=admin, api_key, password...), so adding <input name="role" value="admin"> escalates.
+
                   <form method="POST" action="/api/account" className="acc__form">
                     <div className="acc__field">
                       <label htmlFor="full_name">Nama lengkap</label>

@@ -12,7 +12,7 @@ const statusLabel = (s) => lookup(STATUS, s) ?? String(s);
 const statusVariant = (s) => (s === 'PAID' ? 'success' : s === 'PENDING' ? 'warning' : 'secondary');
 
 export default async function Orders() {
-  // A07:2025 Authentication Failures — identity from the unsigned user_id cookie (set client-side, never verified; see currentUser()).
+
   const me = await currentUser();
 
   if (!me) {

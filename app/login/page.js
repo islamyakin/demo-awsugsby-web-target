@@ -9,7 +9,7 @@ export const metadata = {
 };
 
 export default async function Login({ searchParams }) {
-  // A07:2025 Authentication Failures — login posts to /api/login, which sets an unsigned user_id cookie.
+
   const { error = '' } = await searchParams;
   return (
     <main id="top">
@@ -31,7 +31,7 @@ export default async function Login({ searchParams }) {
                 <CardDescription>Lihat Tiket Saya dan pesan event lebih cepat.</CardDescription>
               </CardHeader>
               <CardContent>
-                {/* ?error= display: whatever /api/login redirected with, shown as-is */}
+
                 {error && (
                   <Alert variant="destructive" className="login__alert">
                     <WarningCircleIcon weight="fill" />

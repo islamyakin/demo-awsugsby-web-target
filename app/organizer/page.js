@@ -9,7 +9,7 @@ import { lookup, rupiah, tanggal } from '@/lib/utils';
 
 export const metadata = { title: 'Dashboard penyelenggara · KarcisUrang' };
 
-const PER_PAGE = 16; // two screens: 7 rows under the heading, 9 with the pager
+const PER_PAGE = 16;
 const FIRST = 7;
 const CATEGORIES = ['Konser', 'Festival', 'Seminar', 'Workshop', 'Olahraga'];
 const OK = {
@@ -23,8 +23,6 @@ const ARROW = (
   </svg>
 );
 
-// Inline jQuery nicety: toggle the host example. Polls for window.jQuery so load order
-// with the vendored script never matters (plain <script> tags may be hoisted/async).
 const HOST_EXAMPLE_JS = `
 (function wait() {
   if (!window.jQuery) { return setTimeout(wait, 30); }
@@ -43,7 +41,6 @@ export default async function Organizer({ searchParams }) {
   const sp = await searchParams;
   const me = await currentUser();
 
-  // Enforced server-side (R1 still applies: the role itself comes from the unsigned cookie).
   if (!can(me?.role, 'event:create')) {
     return (
       <main id="top">
@@ -77,7 +74,6 @@ export default async function Organizer({ searchParams }) {
   const ok = Object.hasOwn(OK, String(sp.ok)) ? OK[sp.ok] : null;
   const error = sp.error ? String(sp.error) : '';
 
-  // Own events only (bound params), newest first so a just-created event is on top, with sales per event.
   const [{ rows }, { rows: [sum] }] = await Promise.all([
     pool.query(
       `SELECT e.id, e.title, e.category, e.city, e.venue, e.date, e.price,
@@ -99,7 +95,7 @@ export default async function Organizer({ searchParams }) {
   const pages = Math.max(1, Math.ceil(total / PER_PAGE));
   const pageHref = (n) => `/organizer?page=${n}#event-saya`;
   const num = (v) => Number(v).toLocaleString('id-ID');
-  const money = (v) => 'Rp' + num(v); // rupiah() prints 0 as "Gratis", wrong for revenue
+  const money = (v) => 'Rp' + num(v);
 
   const table = (list) => (
     <div className="org-table-wrap">
@@ -143,7 +139,6 @@ export default async function Organizer({ searchParams }) {
     <main id="top">
       <style>{ORG_CSS}</style>
 
-      {/* ---- 1. Ringkasan + Buat event (1 screen): the create form is the page's one primary action ---- */}
       <section className="section" style={{ '--h': 1 }} data-enter aria-labelledby="org-h">
         <div className="wrap">
           <div className="section-head">
@@ -224,7 +219,6 @@ export default async function Organizer({ searchParams }) {
         </div>
       </section>
 
-      {/* ---- 2. Event saya (2 screens: 7 rows, then 9 and the pager) ---- */}
       <section className="section g2" id="event-saya" aria-labelledby="mine-h">
         <div className="wrap">
           <div className="group">
@@ -258,10 +252,9 @@ export default async function Organizer({ searchParams }) {
         </div>
       </section>
 
-      {/* ---- 3. Alat hari H (1 screen): the two native GET tools, kept as they were ---- */}
       {tools && (
         <section className="section" id="alat" style={{ '--h': 1 }} aria-labelledby="alat-h">
-          {/* A03:2025 Software Supply Chain Failures — vendored, outdated jQuery 1.12.4 with known CVEs */}
+
           <script src="/vendor/jquery-1.12.4.min.js"></script>
           <script dangerouslySetInnerHTML={{ __html: HOST_EXAMPLE_JS }} />
 
@@ -272,8 +265,7 @@ export default async function Organizer({ searchParams }) {
             </div>
 
             <div className="grid org-tools">
-              {/* Pratinjau halaman event — native GET form, must work without JS.
-                  A01:2025 Broken Access Control — SSRF lives in /api/fetch: any URL is fetched server-side. */}
+
               <Card className="org-card span-6">
                 <CardHeader>
                   <CardTitle>Pratinjau halaman event</CardTitle>
@@ -292,8 +284,6 @@ export default async function Organizer({ searchParams }) {
                 </CardContent>
               </Card>
 
-              {/* Cek koneksi server venue — native GET form, must work without JS.
-                  A05:2025 Injection — OS command injection lives in /api/ping: host goes into exec(). */}
               <Card className="org-card span-6">
                 <CardHeader>
                   <CardTitle>Cek koneksi server venue</CardTitle>
@@ -311,7 +301,7 @@ export default async function Organizer({ searchParams }) {
                   </form>
                   <div className="org-example">
                     <button id="host-example-toggle" type="button" className="link">Lihat contoh host</button>
-                    {/* inline display:none, not [hidden]: the kit and Tailwind force [hidden] to display:none !important, which jQuery cannot slide open */}
+
                     <p id="host-example" className="t-small muted" style={{ display: 'none' }}>
                       Nama host seperti scanner-gerbang-1, atau alamat IP lokal seperti 192.168.1.20.
                     </p>

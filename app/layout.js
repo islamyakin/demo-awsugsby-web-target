@@ -4,12 +4,6 @@ import { currentUser, can, ROLES } from '@/lib/rbac';
 import { lookup } from '@/lib/utils';
 import KitScripts from '@/components/kit-scripts';
 
-// tasteskill: shared system. Kit copied to /public/assets, loaded here as plain files.
-// Dealt (software, type epilogue, radius round):
-// palette: client brand (sunset coral) via start.mjs brand, replacing blue-black-cornflower at the client's request
-// nav=nav-centre · footer=footer-statement (lit ground tuned to brand peach) · close=close-word (row 1 of footer.closing)
-// rhythm=space · buttons=arrow · mark=ring · hero=collage · moment=liquid-type · effect=gradient-mesh (hero art frame).
-
 const KIT_ROOT = `:root {
   --p-bg: #fff8f1; --p-surface: #ffffff; --p-ink: #2b1d16; --p-muted: #7a6458;
   --p-accent: #ff5a36; --p-accent-ink: #111111; --p-action: #ff5a36; --p-action-ink: #111111;
@@ -41,12 +35,10 @@ export const viewport = {
 };
 
 export default async function RootLayout({ children }) {
-  // A DB hiccup must not take every page down: no user is shown then.
+
   const me = await currentUser().catch(() => null);
   const role = me?.role;
-  // A01:2025 Broken Access Control — R5: UI-only enforcement. Penyelenggara/Admin links are hidden by
-  // role here, but hiding a link is not a check: GET /api/admin/users (R4) answers anyone.
-  // Logged out, the centred bar would hold a single word, so it points at the landing's sections instead.
+
   const nav = (me
     ? [
         { href: '/', label: 'Event' },

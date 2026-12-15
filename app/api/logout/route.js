@@ -1,4 +1,3 @@
-// Clears the session cookies and goes home.
 export function POST() {
   const headers = new Headers({ Location: '/' });
   headers.append('Set-Cookie', 'user_id=; Path=/; Max-Age=0');

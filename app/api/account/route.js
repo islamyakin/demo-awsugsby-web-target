@@ -3,7 +3,6 @@ import { can, currentUser } from '@/lib/rbac';
 
 const see = (path) => new Response(null, { status: 303, headers: { Location: path } });
 
-// Profile update: native form from /account (full_name, email) or JSON.
 export async function POST(req) {
   const isJson = req.headers.get('content-type')?.includes('application/json');
   const me = await currentUser();
@@ -11,9 +10,7 @@ export async function POST(req) {
   if (!can(me.role, 'account:update')) return isJson ? Response.json({ error: 'forbidden' }, { status: 403 }) : see(`/account?error=${encodeURIComponent('Akses ditolak')}`);
 
   const body = (isJson ? await req.json() : Object.fromEntries(await req.formData())) ?? {};
-  // A01:2025 Broken Access Control — R2 mass assignment / vertical privilege escalation: EVERY submitted field that
-  // names a users column is written (role, api_key, password, username...), not just the full_name/email the form shows.
-  // POST role=admin, then log in again -> admin. Only id is excluded.
+
   const cols = (await pool.query('SELECT * FROM users WHERE false')).fields.map((f) => f.name);
   const keys = Object.keys(body).filter((k) => k !== 'id' && cols.includes(k));
   if (keys.length) {

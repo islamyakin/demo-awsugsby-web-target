@@ -1,7 +1,6 @@
 import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 
-// A05:2025 Injection — OS command injection: host is passed to a shell (host=127.0.0.1;id).
 export async function GET(req) {
   const host = new URL(req.url).searchParams.get('host') ?? '127.0.0.1';
   try {

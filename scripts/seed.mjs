@@ -1,4 +1,3 @@
-// npm run db:seed — drop, recreate and seed the KarcisUrang database. Deterministic and idempotent.
 import { readFileSync } from 'node:fs';
 import pg from 'pg';
 import { generateEvents } from './generate-events.mjs';
@@ -7,16 +6,12 @@ const t0 = performance.now();
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 
-// Rows as arrays in column order; one INSERT ... SELECT FROM unnest() per table.
 const insert = (table, cols, types, rows) =>
   client.query(
     `INSERT INTO ${table} (${cols.join(', ')}) SELECT * FROM unnest(${types.map((t, i) => `$${i + 1}::${t}[]`).join(', ')})`,
     cols.map((_, i) => rows.map((r) => r[i]))
   );
 
-// A04:2025 Cryptographic Failures — passwords and api_key stored in plaintext.
-// A07:2025 Authentication Failures — default weak credentials (admin/admin123, budi/password).
-// Roles (lib/rbac.js): admin, organizer (Penyelenggara), user (Pembeli).
 const users = [
   [1, 'admin', 'admin123', 'admin@karcisurang.example', 'admin', 'AKIA-KUD-ADMIN-7f3a9c', 'Admin KarcisUrang'],
   [2, 'budi', 'password', 'budi@karcisurang.example', 'user', 'AKIA-KUD-BUDI-11b2e4', 'Budi Santoso'],
@@ -52,10 +47,10 @@ const orders = [
   [5, 3, 5, '10K', 2, 325000, null, 0, 650000, 'PENDING', '2026-12-10T06:58:00.000Z'],
   [6, 2, 6, 'Onsite + Mentoring', 1, 400000, null, 0, 400000, 'CANCELLED', '2026-12-12T16:21:00.000Z'],
 ];
-const gen = generateEvents(9); // events 9..20000
-// organizer_id: event 1 -> rina (4); events 2..20000 -> rina (4) if id is even, else dodi (5).
+const gen = generateEvents(9);
+
 const allEvents = [...events, ...gen.events].map((e) => [...e, e[0] === 1 || e[0] % 2 === 0 ? 4 : 5]);
-// Explicit tier ids (1..n in seed order) so ids match the original seeder exactly.
+
 const allTiers = [...tiers, ...gen.tiers].map((t, i) => [i + 1, ...t]);
 
 try {
@@ -67,7 +62,7 @@ try {
   await insert('orders', ['id', 'user_id', 'event_id', 'tier', 'qty', 'unit_price', 'promo', 'discount', 'total', 'status', 'created_at'], ['int', 'int', 'int', 'text', 'int', 'int', 'text', 'int', 'int', 'text', 'text'], orders);
   await client.query("INSERT INTO promos VALUES ('URANGHEMAT', 10), ('AKHIRTAHUN', 25)");
   await client.query("INSERT INTO vault VALUES ('flag', $1)", [process.env.TARGET_FLAG || 'KUD{local}']);
-  // Explicit ids above bypass the SERIAL sequences: move them past the seeded rows.
+
   for (const t of ['users', 'ticket_tiers', 'orders']) await client.query(`SELECT setval(pg_get_serial_sequence('${t}', 'id'), (SELECT MAX(id) FROM ${t}))`);
   await client.query('COMMIT');
 } catch (e) {
